@@ -1,0 +1,86 @@
+openapi: 3.0.3
+info:
+  title: Tesla Vehicle Dashboard API (contract)
+  version: '0.1.0'
+paths:
+  /me:
+    get:
+      summary: Get authenticated owner profile and linked vehicles
+      responses:
+        '200':
+          description: Owner profile
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  email:
+                    type: string
+                  linked_vehicles:
+                    type: array
+                    items:
+                      type: string
+  /vehicles:
+    get:
+      summary: List vehicles for the authenticated owner
+      responses:
+        '200':
+          description: Vehicle list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Vehicle'
+  /vehicles/{vehicleId}:
+    get:
+      summary: Get telemetry snapshot for vehicle
+      parameters:
+        - name: vehicleId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Telemetry snapshot
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vehicle'
+components:
+  schemas:
+    Vehicle:
+      type: object
+      properties:
+        id:
+          type: string
+        display_name:
+          type: string
+        partial_vin:
+          type: string
+        last_seen_at:
+          type: string
+        telemetry_snapshot:
+          type: object
+          properties:
+            battery_level:
+              type: number
+            charging_state:
+              type: string
+            latitude:
+              type: number
+            longitude:
+              type: number
+            hvac_on:
+              type: boolean
+            lock_state:
+              type: string
+            odometer_km:
+              type: number
+            firmware_version:
+              type: string
+            tire_pressures:
+              type: object
